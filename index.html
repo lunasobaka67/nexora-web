@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA — Space Agency</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #060911;
+    --surface: #0c1220;
+    --surface-raised: #111a2e;
+    --line: rgba(148, 163, 184, 0.14);
+    --line-strong: rgba(148, 163, 184, 0.28);
+    --ink: #eef2f7;
+    --ink-dim: #8896ab;
+    --accent: #4f8cff;
+    --ok: #38c98a;
+    --warn: #e5a93c;
+    --bad: #e85d75;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* TOP BAR */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    height: 64px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(6, 9, 17, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-mark {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: rotate(45deg);
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 13.5px;
+    color: var(--ink-dim);
+}
+
+.topnav a {
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+}
+
+.topnav a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+.top-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-dim);
+    flex-wrap: wrap;
+}
+
+.pulse-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+}
+
+.pulse-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+}
+
+.mode-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--ink-dim);
+}
+
+.mode-badge.cloud {
+    border-color: rgba(56, 201, 138, 0.4);
+    color: var(--ok);
+}
+
+.dev-tag {
+    display: none;
+    padding: 3px 8px;
+    border: 1px solid rgba(56, 201, 138, 0.35);
+    color: var(--ok);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dev-tag.on {
+    display: inline-block;
+}
+
+.dev-exit {
+    display: none;
+    padding: 3px 8px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-dim);
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.dev-exit.on {
+    display: inline-block;
+}
+
+.dev-exit:hover {
+    color: var(--ink);
+}
+
+/* PAGE SHELL */
+
+.wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 28px 96px;
+}
+
+/* HERO */
+
+.hero {
+    padding: 56px 0 44px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 36px;
+    align-items: end;
+}
+
+.kicker {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 4.8vw, 54px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    color: var(--ink-dim);
+    font-size: 15px;
+    max-width: 540px;
+}
+
+.hero-side {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.hero-side-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-side-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.hero-side-row:first-child {
+    padding-top: 0;
+}
+
+.hero-side-label {
+    font-size: 12px;
+    color: var(--ink-dim);
+}
+
+.hero-side-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.scope-note {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--ink-dim);
+}
+
+/* DEV TOOLBAR */
+
+.dev-bar {
+    display: none;
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+body.dev-on .dev-bar {
+    display: flex;
+}
+
+.dev-bar-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ok);
+}
+
+.dev-bar-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* SECTIONS */
+
+.sec {
+    padding-top: 52px;
+}
+
+.sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.sec-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.sec-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-input,
+.filter-select {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    border-color: var(--accent);
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+    background: var(--surface-raised);
+    border-color: var(--ink-dim);
+}
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #060911;
+}
+
+.btn-primary:hover {
+    background: #679eff;
+    border-color: #679eff;
+}
+
+/* FEED */
+
+.feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.entry {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px 24px;
+}
+
+.entry.pinned {
+    border-color: rgba(79, 140, 255, 0.45);
+    background: linear-gradient(180deg, rgba(79, 140, 255, 0.05), var(--surface) 45%);
+}
+
+.entry-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.entry-author {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.pin-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(79, 140, 255, 0.35);
+    padding: 2px 7px;
+    border-radius: 4px;
+}
+
+.entry-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.entry-body {
+    color: #c7d1e0;
+    font-size: 14.5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.attachments {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.att-img {
+    max-width: 100%;
+    max-height: 460px;
+    width: fit-content;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    display: block;
+}
+
+.att-vid {
+    width: 100%;
+    max-height: 460px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #000;
+}
+
+.att-audio {
+    padding: 12px 14px;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.att-audio-cap {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+}
+
+.att-audio audio {
+    width: 100%;
+    height: 34px;
+}
+
+.entry-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.like-btn {
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.like-btn:hover,
+.like-btn.liked {
+    color: var(--ink);
+}
+
+.dev-item-actions {
+    display: none;
+    align-items: center;
+    gap: 8px;
+}
+
+body.dev-on .dev-item-actions {
+    display: inline-flex;
+}
+
+.item-act-btn {
+    font-size: 12px;
+    color: var(--ink-dim);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.item-act-btn:hover {
+    color: var(--ink);
+    background: var(--surface-raised);
+}
+
+.item-act-btn.del {
+    color: var(--bad);
+}
+
+.item-act-btn.del:hover {
+    background: rgba(232, 93, 117, 0.12);
+}
+
+/* MISSIONS */
+
+.missions-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.mission-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.mission-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--line);
+    display: block;
+}
+
+.mission-content {
+    padding: 20px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.mission-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.mission-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.status-txt {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+}
+
+.status-txt.is-active {
+    color: var(--ok);
+}
+
+.status-txt.is-completed {
+    color: var(--warn);
+}
+
+.mission-desc {
+    font-size: 13.5px;
+    color: var(--ink-dim);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    flex: 1;
+}
+
+.mission-foot {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 30px;
+    font-size: 11.5px;
+    color: var(--ink-dim);
+}
+
+.empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    color: var(--ink-dim);
+    font-size: 13.5px;
+}
+
+/* ABOUT */
+
+.about-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    color: #c7d1e0;
+    font-size: 14.5px;
+    max-width: 780px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 28px;
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-dim);
+}
+
+/* MODALS */
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(3, 5, 10, 0.78);
+    display: none;
+    place-items: center;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.backdrop.open {
+    display: grid;
+}
+
+.dialog {
+    width: 100%;
+    max-width: 500px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 24px;
+    margin: auto;
+}
+
+.dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.dialog-head h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+}
+
+.dialog-x {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--ink-dim);
+    padding: 2px 6px;
+}
+
+.dialog-x:hover {
+    color: var(--ink);
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="url"],
+.field textarea,
+.field select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    outline: none;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: var(--accent);
+}
+
+.field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.field input[type="file"] {
+    font-size: 12px;
+    color: var(--ink-dim);
+    width: 100%;
+}
+
+.rec-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.rec-btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--line-strong);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rec-btn.rec {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+}
+
+.rec-note {
+    font-size: 12px;
+    color: var(--ink-dim);
+}
+
+.err-msg {
+    color: var(--bad);
+    font-size: 12px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+@media (max-width: 820px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 44px 0 36px;
+        gap: 24px;
+    }
+    .missions-list {
+        grid-template-columns: 1fr;
+    }
+    .topnav {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .wrap, .topbar, footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .sec-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="#top" class="brand">
+        <span class="brand-mark"></span>
+        NEXORA
+    </a>
+
+    <nav class="topnav">
+        <a href="#feed">Transmissions</a>
+        <a href="#missions">Missions</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="top-meta">
+        <span class="pulse-dot">Online</span>
+        <span id="topActive">1 online</span>
+        <span class="mode-badge" id="modeBadge">Local mode</span>
+        <span class="dev-tag" id="devTag">DEV</span>
+        <button class="dev-exit" id="devExit" onclick="exitDev()">Exit DEV</button>
+    </div>
+</header>
+
+<div class="wrap" id="top">
+
+    <section class="hero">
+        <div>
+            <div class="kicker">Nexora Space Agency</div>
+            <h1>Space flight, telemetry, and mission logs.</h1>
+            <p>
+                Official dispatches, mission records, and field media published directly by the Nexora team.
+            </p>
+        </div>
+
+        <div class="hero-side">
+            <div class="hero-side-row">
+                <span class="hero-side-label">Total visitors</span>
+                <span class="hero-side-val" id="totalVisitors">0</span>
+            </div>
+            <div class="hero-side-row">
+                <span class="hero-side-label">Live online</span>
+                <span class="hero-side-val" id="sideActive">1</span>
+            </div>
+            <div class="hero-side-row">
+                <span class="hero-side-label">Missions</span>
+                <span class="hero-side-val" id="sideMissions">0</span>
+            </div>
+            <div class="scope-note" id="scopeNote">
+                Add a Firebase Realtime Database URL in FIREBASE_DB_URL to sync live online users across different computers and accounts.
+            </div>
+        </div>
+    </section>
+
+    <div class="dev-bar">
+        <span class="dev-bar-title">Developer controls active</span>
+        <div class="dev-bar-btns">
+            <button class="btn" onclick="exportBackup()">Export JSON</button>
+            <button class="btn" onclick="document.getElementById('importFile').click()">Import JSON</button>
+            <input type="file" id="importFile" accept="application/json" style="display:none;" onchange="importBackup(event)">
+        </div>
+    </div>
+
+    <section class="sec" id="feed">
+        <div class="sec-head">
+            <h2>Transmissions</h2>
+            <div class="sec-actions">
+                <input type="search" class="search-input" id="postSearch" placeholder="Search posts..." oninput="renderFeed()">
+                <button class="btn btn-primary" onclick="requestAccess('post')">New post</button>
+            </div>
+        </div>
+        <div class="feed-list" id="feedContainer"></div>
+    </section>
+
+    <section class="sec" id="missions">
+        <div class="sec-head">
+            <h2>Missions</h2>
+            <div class="sec-actions">
+                <select class="filter-select" id="missionFilter" onchange="renderMissions()">
+                    <option value="ALL">All statuses</option>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="PLANNED">PLANNED</option>
+                    <option value="COMPLETED">COMPLETED</option>
+                </select>
+                <button class="btn" onclick="requestAccess('mission')">Add mission</button>
+            </div>
+        </div>
+        <div class="missions-list" id="missionsContainer"></div>
+    </section>
+
+    <section class="sec" id="about">
+        <div class="sec-head">
+            <h2>About</h2>
+        </div>
+        <div class="about-box">
+            Nexora is an independent space program focused on orbital operations, planetary exploration, and long-range communications.
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <span>NEXORA</span>
+    <span>2026</span>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="backdrop" id="authModal">
+    <div class="dialog">
+        <div class="dialog-head">
+            <h3>Developer access</h3>
+            <button class="dialog-x" onclick="closeDialog('authModal')">×</button>
+        </div>
+        <div class="field">
+            <label for="devKeyInput">Access code</label>
+            <input type="password" id="devKeyInput" autocomplete="off">
+        </div>
+        <div class="err-msg" id="authErr">Invalid access code.</div>
+        <button class="btn btn-primary" onclick="submitDevKey()">Continue</button>
+    </div>
+</div>
+
+<!-- POST MODAL -->
+<div class="backdrop" id="postModal">
+    <div class="dialog">
+        <div class="dialog-head">
+            <h3 id="postModalTitle">New transmission</h3>
+            <button class="dialog-x" onclick="closeDialog('postModal')">×</button>
+        </div>
+        <div class="field">
+            <label for="pAuthor">Author</label>
+            <input type="text" id="pAuthor" value="NEXORA">
+        </div>
+        <div class="field">
+            <label for="pTitle">Title</label>
+            <input type="text" id="pTitle">
+        </div>
+        <div class="field">
+            <label for="pBody">Message</label>
+            <textarea id="pBody"></textarea>
+        </div>
+        <div class="field">
+            <label for="pImgFile">Image file or URL</label>
+            <input type="file" id="pImgFile" accept="image/*">
+            <input type="url" id="pImgUrl" placeholder="https://..." style="margin-top:6px;">
+        </div>
+        <div class="field">
+            <label for="pVidFile">Video file or URL</label>
+            <input type="file" id="pVidFile" accept="video/*">
+            <input type="url" id="pVidUrl" placeholder="https://..." style="margin-top:6px;">
+        </div>
+        <div class="field">
+            <label>Voice message</label>
+            <div class="rec-row">
+                <button type="button" class="rec-btn" id="recBtn" onclick="toggleRec()">Record</button>
+                <span class="rec-note" id="recNote">Idle</span>
+            </div>
+            <input type="file" id="pAudFile" accept="audio/*">
+            <audio id="recPreview" controls style="display:none; width:100%; height:32px; margin-top:8px;"></audio>
+        </div>
+        <div class="err-msg" id="postErr">Add a title, message, or media attachment.</div>
+        <button class="btn btn-primary" id="postSubmitBtn" onclick="savePost()">Publish</button>
+    </div>
+</div>
+
+<!-- MISSION MODAL -->
+<div class="backdrop" id="missionModal">
+    <div class="dialog">
+        <div class="dialog-head">
+            <h3 id="missionModalTitle">New mission</h3>
+            <button class="dialog-x" onclick="closeDialog('missionModal')">×</button>
+        </div>
+        <div class="field">
+            <label for="mName">Mission name</label>
+            <input type="text" id="mName">
+        </div>
+        <div class="field">
+            <label for="mStatus">Status</label>
+            <select id="mStatus">
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="PLANNED">PLANNED</option>
+                <option value="COMPLETED">COMPLETED</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="mDesc">Summary</label>
+            <textarea id="mDesc"></textarea>
+        </div>
+        <div class="field">
+            <label for="mImgFile">Photo file or URL</label>
+            <input type="file" id="mImgFile" accept="image/*">
+            <input type="url" id="mImgUrl" placeholder="https://..." style="margin-top:6px;">
+        </div>
+        <div class="err-msg" id="missionErr">Enter a mission name and summary.</div>
+        <button class="btn btn-primary" id="missionSubmitBtn" onclick="saveMission()">Save mission</button>
+    </div>
+</div>
+
+<script>
+const DEV_ACCESS_CODE = "NX-9482-ORBITAL-OMEGA-77X";
+
+// Optional: paste your Firebase Realtime Database root URL to share live online users & visitors across devices/accounts.
+// Example: "https://your-project-default-rtdb.firebaseio.com"
+const FIREBASE_DB_URL = "";
+
+const DB_NAME = "NexoraGlobalStore";
+const DB_VER = 2;
+const SESSION_KEY = "nx_dev_auth";
+const TABS_KEY = "nx_tabs_map";
+const FALLBACK_VISITS_KEY = "nx_visits_local";
+const VISITOR_ENDPOINT = "https://api.counterapi.dev/v1/nexora-space-agency-2026/visits/up";
+
+let db = null;
+let devAuthed = sessionStorage.getItem(SESSION_KEY) === "1";
+let nextAction = "post";
+let editingPostId = null;
+let editingMissionId = null;
+let posts = [];
+let missions = [];
+let liked = new Set();
+
+let recorder = null;
+let audioChunks = [];
+let recordedAudioUrl = null;
+
+function openDialog(id) {
+    document.getElementById(id).classList.add("open");
+}
+
+function closeDialog(id) {
+    document.getElementById(id).classList.remove("open");
+}
+
+function requestAccess(action) {
+    nextAction = action;
+    if (devAuthed) {
+        if (action === "mission") prepareNewMission();
+        else prepareNewPost();
+        return;
+    }
+    document.getElementById("authErr").style.display = "none";
+    document.getElementById("devKeyInput").value = "";
+    openDialog("authModal");
+    document.getElementById("devKeyInput").focus();
+}
+
+function submitDevKey() {
+    const val = document.getElementById("devKeyInput").value.trim();
+    if (val === DEV_ACCESS_CODE) {
+        devAuthed = true;
+        sessionStorage.setItem(SESSION_KEY, "1");
+        syncDevUI();
+        closeDialog("authModal");
+        if (nextAction === "mission") prepareNewMission();
+        else prepareNewPost();
+    } else {
+        document.getElementById("authErr").style.display = "block";
+    }
+}
+
+function exitDev() {
+    devAuthed = false;
+    sessionStorage.removeItem(SESSION_KEY);
+    syncDevUI();
+}
+
+function syncDevUI() {
+    document.body.classList.toggle("dev-on", devAuthed);
+    document.getElementById("devTag").classList.toggle("on", devAuthed);
+    document.getElementById("devExit").classList.toggle("on", devAuthed);
+}
+
+function openDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VER);
+        req.onupgradeneeded = e => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains("posts")) d.createObjectStore("posts", { keyPath: "id" });
+            if (!d.objectStoreNames.contains("missions")) d.createObjectStore("missions", { keyPath: "id" });
+            if (!d.objectStoreNames.contains("state")) d.createObjectStore("state", { keyPath: "k" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+function putItem(store, obj) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, "readwrite");
+        const r = tx.objectStore(store).put(obj);
+        r.onsuccess = () => resolve();
+        r.onerror = () => reject(r.error);
+    });
+}
+
+function delItem(store, key) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, "readwrite");
+        const r = tx.objectStore(store).delete(key);
+        r.onsuccess = () => resolve();
+        r.onerror = () => reject(r.error);
+    });
+}
+
+function getAllItems(store) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, "readonly");
+        const r = tx.objectStore(store).getAll();
+        r.onsuccess = () => resolve(r.result || []);
+        r.onerror = () => reject(r.error);
+    });
+}
+
+function getStateVal(key) {
+    return new Promise(resolve => {
+        const tx = db.transaction("state", "readonly");
+        const r = tx.objectStore("state").get(key);
+        r.onsuccess = () => resolve(r.result ? r.result.v : null);
+        r.onerror = () => resolve(null);
+    });
+}
+
+function readFile(file) {
+    return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        const fr = new FileReader();
+        fr.onload = () => resolve(fr.result);
+        fr.onerror = () => reject(fr.error);
+        fr.readAsDataURL(file);
+    });
+}
+
+async function toggleRec() {
+    const btn = document.getElementById("recBtn");
+    const note = document.getElementById("recNote");
+    const prev = document.getElementById("recPreview");
+
+    if (recorder && recorder.state === "recording") {
+        recorder.stop();
+        btn.classList.remove("rec");
+        btn.textContent = "Record";
+        note.textContent = "Saving...";
+        return;
+    }
+
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        recorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            const fr = new FileReader();
+            fr.onload = () => {
+                recordedAudioUrl = fr.result;
+                prev.src = recordedAudioUrl;
+                prev.style.display = "block";
+                note.textContent = "Recorded";
+            };
+            fr.readAsDataURL(blob);
+        };
+        recorder.start();
+        btn.classList.add("rec");
+        btn.textContent = "Stop";
+        note.textContent = "Recording...";
+    } catch {
+        note.textContent = "No mic access";
+    }
+}
+
+function resetPostForm() {
+    editingPostId = null;
+    document.getElementById("postModalTitle").textContent = "New transmission";
+    document.getElementById("postSubmitBtn").textContent = "Publish";
+    document.getElementById("pAuthor").value = "NEXORA";
+    document.getElementById("pTitle").value = "";
+    document.getElementById("pBody").value = "";
+    document.getElementById("pImgFile").value = "";
+    document.getElementById("pImgUrl").value = "";
+    document.getElementById("pVidFile").value = "";
+    document.getElementById("pVidUrl").value = "";
+    document.getElementById("pAudFile").value = "";
+    document.getElementById("recPreview").style.display = "none";
+    document.getElementById("recNote").textContent = "Idle";
+    document.getElementById("postErr").style.display = "none";
+    recordedAudioUrl = null;
+}
+
+function prepareNewPost() {
+    resetPostForm();
+    openDialog("postModal");
+    document.getElementById("pTitle").focus();
+}
+
+function editPost(id) {
+    if (!devAuthed) return;
+    const target = posts.find(p => p.id === id);
+    if (!target) return;
+    resetPostForm();
+    editingPostId = id;
+    document.getElementById("postModalTitle").textContent = "Edit transmission";
+    document.getElementById("postSubmitBtn").textContent = "Save changes";
+    document.getElementById("pAuthor").value = target.author || "NEXORA";
+    document.getElementById("pTitle").value = target.title || "";
+    document.getElementById("pBody").value = target.body || "";
+    if (target.img && !target.img.startsWith("data:")) document.getElementById("pImgUrl").value = target.img;
+    if (target.vid && !target.vid.startsWith("data:")) document.getElementById("pVidUrl").value = target.vid;
+    openDialog("postModal");
+}
+
+async function savePost() {
+    if (!devAuthed) return;
+    const author = document.getElementById("pAuthor").value.trim() || "NEXORA";
+    const title = document.getElementById("pTitle").value.trim();
+    const body = document.getElementById("pBody").value.trim();
+
+    const imgFile = document.getElementById("pImgFile").files[0];
+    const imgUrl = document.getElementById("pImgUrl").value.trim();
+    const vidFile = document.getElementById("pVidFile").files[0];
+    const vidUrl = document.getElementById("pVidUrl").value.trim();
+    const audFile = document.getElementById("pAudFile").files[0];
+
+    const existing = editingPostId ? posts.find(p => p.id === editingPostId) : null;
+
+    const img = imgFile
+        ? await readFile(imgFile)
+        : (imgUrl || (existing ? existing.img : null));
+    const vid = vidFile
+        ? await readFile(vidFile)
+        : (vidUrl || (existing ? existing.vid : null));
+    const aud = audFile
+        ? await readFile(audFile)
+        : (recordedAudioUrl || (existing ? existing.aud : null));
+
+    if (!title && !body && !img && !vid && !aud) {
+        document.getElementById("postErr").style.display = "block";
+        return;
+    }
+
+    if (existing) {
+        existing.author = author;
+        existing.title = title || "Dispatch";
+        existing.body = body;
+        existing.img = img;
+        existing.vid = vid;
+        existing.aud = aud;
+        await putItem("posts", existing);
+    } else {
+        const item = {
+            id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            ts: Date.now(),
+            pinned: false,
+            author,
+            title: title || "Dispatch",
+            body,
+            img,
+            vid,
+            aud,
+            likes: 0,
+            date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+        };
+        await putItem("posts", item);
+        posts.unshift(item);
+    }
+
+    sortPosts();
+    renderFeed();
+    closeDialog("postModal");
+}
+
+async function togglePinPost(id) {
+    if (!devAuthed) return;
+    const p = posts.find(x => x.id === id);
+    if (!p) return;
+    p.pinned = !p.pinned;
+    await putItem("posts", p);
+    sortPosts();
+    renderFeed();
+}
+
+async function removePost(id) {
+    if (!devAuthed) return;
+    await delItem("posts", id);
+    posts = posts.filter(p => p.id !== id);
+    liked.delete(id);
+    await putItem("state", { k: "liked", v: Array.from(liked) });
+    renderFeed();
+}
+
+async function toggleLike(id) {
+    const p = posts.find(x => x.id === id);
+    if (!p) return;
+    if (liked.has(id)) {
+        liked.delete(id);
+        p.likes = Math.max(0, (p.likes || 0) - 1);
+    } else {
+        liked.add(id);
+        p.likes = (p.likes || 0) + 1;
+    }
+    await putItem("posts", p);
+    await putItem("state", { k: "liked", v: Array.from(liked) });
+    renderFeed();
+}
+
+function resetMissionForm() {
+    editingMissionId = null;
+    document.getElementById("missionModalTitle").textContent = "New mission";
+    document.getElementById("missionSubmitBtn").textContent = "Save mission";
+    document.getElementById("mName").value = "";
+    document.getElementById("mStatus").value = "ACTIVE";
+    document.getElementById("mDesc").value = "";
+    document.getElementById("mImgFile").value = "";
+    document.getElementById("mImgUrl").value = "";
+    document.getElementById("missionErr").style.display = "none";
+}
+
+function prepareNewMission() {
+    resetMissionForm();
+    openDialog("missionModal");
+    document.getElementById("mName").focus();
+}
+
+function editMission(id) {
+    if (!devAuthed) return;
+    const target = missions.find(m => m.id === id);
+    if (!target) return;
+    resetMissionForm();
+    editingMissionId = id;
+    document.getElementById("missionModalTitle").textContent = "Edit mission";
+    document.getElementById("missionSubmitBtn").textContent = "Save changes";
+    document.getElementById("mName").value = target.name || "";
+    document.getElementById("mStatus").value = target.status || "ACTIVE";
+    document.getElementById("mDesc").value = target.desc || "";
+    if (target.img && !target.img.startsWith("data:")) document.getElementById("mImgUrl").value = target.img;
+    openDialog("missionModal");
+}
+
+async function saveMission() {
+    if (!devAuthed) return;
+    const name = document.getElementById("mName").value.trim();
+    const status = document.getElementById("mStatus").value;
+    const desc = document.getElementById("mDesc").value.trim();
+    const imgFile = document.getElementById("mImgFile").files[0];
+    const imgUrl = document.getElementById("mImgUrl").value.trim();
+
+    if (!name || !desc) {
+        document.getElementById("missionErr").style.display = "block";
+        return;
+    }
+
+    const existing = editingMissionId ? missions.find(m => m.id === editingMissionId) : null;
+    const img = imgFile
+        ? await readFile(imgFile)
+        : (imgUrl || (existing ? existing.img : null));
+
+    if (existing) {
+        existing.name = name;
+        existing.status = status;
+        existing.desc = desc;
+        existing.img = img;
+        await putItem("missions", existing);
+    } else {
+        const item = {
+            id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            ts: Date.now(),
+            name,
+            status,
+            desc,
+            img
+        };
+        await putItem("missions", item);
+        missions.unshift(item);
+    }
+
+    renderMissions();
+    closeDialog("missionModal");
+}
+
+async function removeMission(id) {
+    if (!devAuthed) return;
+    await delItem("missions", id);
+    missions = missions.filter(m => m.id !== id);
+    renderMissions();
+}
+
+function sortPosts() {
+    posts.sort((a, b) => {
+        if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+        return (b.ts || 0) - (a.ts || 0);
+    });
+}
+
+function esc(s = "") {
+    return String(s).replace(/[&<>'"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[c]));
+}
+
+function safeUrl(u) {
+    if (!u) return null;
+    if (u.startsWith("data:") || u.startsWith("https://") || u.startsWith("http://")) return u;
+    return null;
+}
+
+function renderFeed() {
+    const box = document.getElementById("feedContainer");
+    const q = (document.getElementById("postSearch")?.value || "").trim().toLowerCase();
+
+    const filtered = q
+        ? posts.filter(p =>
+            (p.title || "").toLowerCase().includes(q) ||
+            (p.body || "").toLowerCase().includes(q) ||
+            (p.author || "").toLowerCase().includes(q)
+        )
+        : posts;
+
+    if (!filtered.length) {
+        box.innerHTML = `<div class="empty-state">${q ? "No matching transmissions." : "No transmissions yet."}</div>`;
+        return;
+    }
+
+    box.innerHTML = filtered.map(p => {
+        const isLiked = liked.has(p.id);
+        const img = safeUrl(p.img);
+        const vid = safeUrl(p.vid);
+        const aud = safeUrl(p.aud);
+        return `
+            <article class="entry ${p.pinned ? "pinned" : ""}">
+                <div class="entry-meta">
+                    <span class="entry-author">${esc(p.author)}</span>
+                    <span>·</span>
+                    <span>${esc(p.date)}</span>
+                    ${p.pinned ? `<span class="pin-pill">Pinned</span>` : ""}
+                </div>
+                <h3 class="entry-title">${esc(p.title)}</h3>
+                ${p.body ? `<div class="entry-body">${esc(p.body)}</div>` : ""}
+                ${(img || vid || aud) ? `
+                    <div class="attachments">
+                        ${img ? `<img class="att-img" src="${img}" alt="">` : ""}
+                        ${vid ? `<video class="att-vid" src="${vid}" controls preload="metadata"></video>` : ""}
+                        ${aud ? `<div class="att-audio"><div class="att-audio-cap">Voice note</div><audio src="${aud}" controls preload="metadata"></audio></div>` : ""}
+                    </div>
+                ` : ""}
+                <div class="entry-foot">
+                    <button class="like-btn ${isLiked ? "liked" : ""}" onclick="toggleLike('${esc(p.id)}')">
+                        <span>${isLiked ? "♥" : "♡"}</span>
+                        <span>${Number(p.likes || 0)}</span>
+                    </button>
+                    <div class="dev-item-actions">
+                        <button class="item-act-btn" onclick="togglePinPost('${esc(p.id)}')">${p.pinned ? "Unpin" : "Pin"}</button>
+                        <button class="item-act-btn" onclick="editPost('${esc(p.id)}')">Edit</button>
+                        <button class="item-act-btn del" onclick="removePost('${esc(p.id)}')">Delete</button>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function renderMissions() {
+    const box = document.getElementById("missionsContainer");
+    const filter = document.getElementById("missionFilter")?.value || "ALL";
+    document.getElementById("sideMissions").textContent = String(missions.length);
+
+    const list = filter === "ALL" ? missions : missions.filter(m => m.status === filter);
+
+    if (!list.length) {
+        box.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No missions listed.</div>`;
+        return;
+    }
+
+    box.innerHTML = list.map(m => {
+        const img = safeUrl(m.img);
+        const stCls = m.status === "ACTIVE" ? "is-active" : (m.status === "COMPLETED" ? "is-completed" : "");
+        return `
+            <article class="mission-card">
+                ${img ? `<img class="mission-img" src="${img}" alt="">` : ""}
+                <div class="mission-content">
+                    <div class="mission-top">
+                        <h3 class="mission-name">${esc(m.name)}</h3>
+                        <span class="status-txt ${stCls}">${esc(m.status)}</span>
+                    </div>
+                    <div class="mission-desc">${esc(m.desc)}</div>
+                    <div class="mission-foot">
+                        <span>NEXORA</span>
+                        <div class="dev-item-actions">
+                            <button class="item-act-btn" onclick="editMission('${esc(m.id)}')">Edit</button>
+                            <button class="item-act-btn del" onclick="removeMission('${esc(m.id)}')">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function exportBackup() {
+    if (!devAuthed) return;
+    const payload = {
+        exportedAt: new Date().toISOString(),
+        posts,
+        missions
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "nexora-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+async function importBackup(e) {
+    if (!devAuthed) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data.posts)) {
+            for (const p of data.posts) {
+                if (p && p.id) await putItem("posts", p);
+            }
+        }
+        if (Array.isArray(data.missions)) {
+            for (const m of data.missions) {
+                if (m && m.id) await putItem("missions", m);
+            }
+        }
+        posts = (await getAllItems("posts"));
+        missions = (await getAllItems("missions")).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        sortPosts();
+        renderFeed();
+        renderMissions();
+    } catch {}
+    e.target.value = "";
+}
+
+/* ---------------- VISITORS & CROSS-DEVICE PRESENCE ---------------- */
+
+const clientId = "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+const bc = "BroadcastChannel" in window ? new BroadcastChannel("nx_presence") : null;
+const hasCloud = Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("https://"));
+
+function setOnlineUI(count) {
+    const n = Math.max(1, Number(count) || 1);
+    document.getElementById("topActive").textContent = `${n} online`;
+    document.getElementById("sideActive").textContent = String(n);
+}
+
+async function loadVisitors() {
+    try {
+        const r = await fetch(VISITOR_ENDPOINT, { cache: "no-store" });
+        if (!r.ok) throw 0;
+        const d = await r.json();
+        const n = typeof d.count === "number" ? d.count : 0;
+        document.getElementById("totalVisitors").textContent = n.toLocaleString("en-US");
+    } catch {
+        const cur = parseInt(localStorage.getItem(FALLBACK_VISITS_KEY) || "0", 10);
+        const nxt = (Number.isFinite(cur) && cur >= 0 ? cur : 0) + 1;
+        localStorage.setItem(FALLBACK_VISITS_KEY, String(nxt));
+        document.getElementById("totalVisitors").textContent = nxt.toLocaleString("en-US");
+    }
+}
+
+function tickLocalSessions() {
+    const now = Date.now();
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(TABS_KEY) || "{}"); } catch {}
+    map[clientId] = now;
+    Object.keys(map).forEach(k => { if (now - map[k] > 8000) delete map[k]; });
+    localStorage.setItem(TABS_KEY, JSON.stringify(map));
+    setOnlineUI(Object.keys(map).length);
+}
+
+function dropLocalSession() {
+    try {
+        const map = JSON.parse(localStorage.getItem(TABS_KEY) || "{}");
+        delete map[clientId];
+        localStorage.setItem(TABS_KEY, JSON.stringify(map));
+        if (bc) bc.postMessage(1);
+    } catch {}
+}
+
+async function tickCloudPresence() {
+    const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+    const now = Date.now();
+    try {
+        await fetch(`${base}/presence/${clientId}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ seen: now })
+        });
+        const res = await fetch(`${base}/presence.json`, { cache: "no-store" });
+        if (!res.ok) throw 0;
+        const data = await res.json();
+        let active = 0;
+        if (data && typeof data === "object") {
+            for (const [k, v] of Object.entries(data)) {
+                const seen = v && typeof v.seen === "number" ? v.seen : 0;
+                if (now - seen > 12000) {
+                    fetch(`${base}/presence/${k}.json`, { method: "DELETE" }).catch(() => {});
+                } else {
+                    active++;
+                }
+            }
+        }
+        setOnlineUI(active);
+    } catch {
+        tickLocalSessions();
+    }
+}
+
+function dropCloudPresence() {
+    if (!hasCloud) return;
+    const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+    const url = `${base}/presence/${clientId}.json`;
+    if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, "null");
+    } else {
+        fetch(url, { method: "DELETE", keepalive: true }).catch(() => {});
+    }
+}
+
+if (hasCloud) {
+    document.getElementById("modeBadge").textContent = "Global sync";
+    document.getElementById("modeBadge").classList.add("cloud");
+    document.getElementById("scopeNote").textContent = "Connected to Firebase Realtime Database for cross-device live presence.";
+} else {
+    if (bc) bc.onmessage = () => tickLocalSessions();
+    window.addEventListener("storage", e => { if (e.key === TABS_KEY) tickLocalSessions(); });
+}
+
+window.addEventListener("beforeunload", () => {
+    dropLocalSession();
+    dropCloudPresence();
+});
+
+document.querySelectorAll(".backdrop").forEach(b => {
+    b.addEventListener("click", e => { if (e.target === b) b.classList.remove("open"); });
+});
+document.getElementById("devKeyInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") submitDevKey();
+});
+
+(async function boot() {
+    db = await openDB();
+    const p = await getAllItems("posts");
+    const m = await getAllItems("missions");
+    const l = await getStateVal("liked");
+
+    posts = p;
+    sortPosts();
+    missions = m.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    liked = new Set(Array.isArray(l) ? l : []);
+
+    syncDevUI();
+    renderFeed();
+    renderMissions();
+    loadVisitors();
+
+    if (hasCloud) {
+        tickCloudPresence();
+        setInterval(tickCloudPresence, 4000);
+    } else {
+        tickLocalSessions();
+        if (bc) bc.postMessage(1);
+        setInterval(() => { tickLocalSessions(); if (bc) bc.postMessage(1); }, 3000);
+    }
+})();
+</script>
+</body>
+</html>
